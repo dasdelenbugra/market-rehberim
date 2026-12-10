@@ -34,7 +34,8 @@ değerlerdir (Tokat; arama ve ürün detayı 9 Aralık, sepet 10 Aralık 2026 ve
 - Uygulama verisi temizlenip yalnız gösterilecek akış yapıldı.
 - Sepet, ürün detayından eklenen ve birden çok markette satılan ürünlerle
   kuruldu; her satırın doğru ürünle eşleştiği backend'den ayrıca kontrol edildi.
-  Sepet eşleştirmesinde bilinen bir sorun var (README, Yol haritası); görsel o
-  sorunu doğru sonuç gibi göstermesin diye.
+  Görüntüler alınırken sepet eşleştirmesinde bir hata vardı (her markette adı
+  benzeyen en ucuz satır seçiliyordu); görsel o hatayı doğru sonuç gibi
+  göstermesin diye. Hata sonradan düzeltildi.
 - Çerçeve kendi durum çubuğunu çizer: demo modunda saat açık zeminde beyaz
   kaldığı için ekran görüntüsündeki çubuk örtülür.

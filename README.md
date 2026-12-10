@@ -151,6 +151,10 @@ götürür.
 - **Sunucu tarafında birleşik arama:** `/search/<şehir>/<ürün>` resmî kaynaktaki
   zincir fiyatlarını ve yerel topluluk fiyatlarını tek yanıtta toplar; istemci sadeleşir.
 - **Sepet optimizasyonu:** hem tek markette sepet toplamı hem ürün bazında en ucuz dağıtım.
+  Her kalem doğru ürünle karşılaştırılır: ürün detayından eklenen kalem her markette
+  yalnız kendisiyle, serbest yazılan terim ("süt") arama ekranının ana listesiyle
+  eşleşir; ilgili ürüne (muzlu süt) hiç düşülmez. Uygun ürün yoksa kalem "bulunamadı"
+  olur. Yanıt fiyatlanan ürünün adını da taşır, uygulama onu satırda gösterir.
 - **Cihaz üstünde yapay zekâ:** ML Kit görüntü etiketleme (nesne) ve metin tanıma (OCR);
   fotoğraflar cihazdan çıkmaz. Kamera izni de yoktur: telefonun kamera uygulaması açılır.
 - **Kütüphanesiz grafik:** temaya uyumlu, kendi `LineChartView` bileşeni (Canvas); ek bağımlılık yok.
@@ -225,8 +229,8 @@ marketfiyati.org.tr (zincir fiyatları) · Open Food Facts (barkod → ürün)
 ## Testler
 
 ```powershell
-cd flask_backend; pytest -q          # backend: 156 test
-./gradlew testDebugUnitTest          # Android birim: 39 test
+cd flask_backend; pytest -q          # backend: 167 test
+./gradlew testDebugUnitTest          # Android birim: 43 test
 python -m unittest discover -s site  # tanıtım sitesi derlemesi
 ```
 
@@ -258,7 +262,7 @@ bir CI'a insan bakmayı bırakır, o da CI'ı olmamış hâle getirir.
 
 Android birim testleri Android bağımlılığı olmayan saf mantığı hedefler:
 `ResultShaper` (filtre ve sıralama), `PriceParser` (OCR'dan fiyat ayıklama),
-`LabelTranslator` (etiket çevirisi), `BasketStore`, `Item`. Yerele duyarlı
+`LabelTranslator` (etiket çevirisi), `BasketLineLabel` (sepet satırı), `BasketStore`, `Item`. Yerele duyarlı
 davranışlar Türkçe yerel ayarıyla da doğrulanır: `"I".lowercase()` Türkçede
 `"ı"` ürettiği ve `"%.2f"` virgüllü ondalık verdiği için bunlar teoride değil
 pratikte kırılan yerlerdi.
@@ -338,7 +342,7 @@ market-rehberim/
 │   │   ├── db.py                 # SQLite: topluluk fiyatları, geçmiş, arama boşlukları
 │   │   └── sources/              # marketfiyati.org.tr, Open Food Facts
 │   ├── tools/                    # canlı ölçüm araçları (ağa çıkar)
-│   ├── tests/                    # 156 test (ağa çıkmaz)
+│   ├── tests/                    # 167 test (ağa çıkmaz)
 │   └── docs/VERI_KAYNAGI.md      # veri kaynağı ve hukuki gerekçe
 ├── site/                         # tanıtım sitesi (GitHub Pages)
 ├── store/                        # Play Store görselleri ve üretim betiği
@@ -362,9 +366,11 @@ market-rehberim/
 - [x] Barkod tarama (Open Food Facts)
 - [x] 81 il şehir seçimi (zincir sorgusu; yerel market listesi 16 şehir)
 - [x] Tanıtım sitesi, gizlilik sayfası ve mağaza görselleri
-- [ ] **Sepet eşleştirmesine alaka filtresi:** sepet, her markette adı benzeyen en
-      ucuz ürünü seçiyor; arama ekranındaki alaka sıralamasını kullanmıyor. Örnek:
-      "Limon 1 Kg" için limonlu dondurma (60 ml) seçilebiliyor.
+- [x] Sepet eşleştirmesine alaka filtresi: sepet eskiden her markette adı benzeyen en
+      ucuz satırı seçiyordu ("Limon 1 Kg" → 10 TL'lik limonlu dondurma)
+- [ ] **Serbest terimde paket boyu:** sepete "süt" yazılınca en ucuz süt paketi
+      (200 ml) seçilebiliyor. Paket fiyatıyla mı birim fiyatla mı seçileceği bir ürün
+      kararı; şimdilik seçilen ürün satırda yazıyor, detaydan eklenen ürün kesin eşleşiyor.
 - [ ] **Katalog kayması:** haftalık ölçümde 64 beklentinin 7'si Eylül 2026'dan beri
       tutmuyor (kaynaktan kalkan ürünler; "domates" sorgusunda taze domatesin
       yerini salçanın alması).
