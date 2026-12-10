@@ -22,7 +22,9 @@ class BasketSplitAdapter : ListAdapter<OptimalLine, BasketSplitAdapter.VH>(DIFF)
             binding.name.text = line.name
 
             val market = line.market
-            binding.market.text = market ?: context.getString(R.string.not_found)
+            binding.market.text = market
+                ?.let { BasketLineLabel.subtitle(it, line.name, line.product) }
+                ?: context.getString(R.string.not_found)
             binding.marketDot.backgroundTintList =
                 ColorStateList.valueOf(MarketPalette.colorFor(context, market))
             // Bulunamayan ürünün noktası anlamsız; satır soluklaşır.

@@ -47,6 +47,8 @@ data class MarketBasket(
 data class BasketLine(
     val name: String,
     val price: String?,
+    /** O markette fiyatlanan ürünün adı; bulunamadıysa ya da eski sunucuda null. */
+    val product: String? = null,
 )
 
 data class OptimalSplit(
@@ -58,6 +60,11 @@ data class OptimalLine(
     val name: String,
     val market: String?,
     val price: String?,
+    /**
+     * Fiyatlanan ürünün gerçek adı. `name` kullanıcının sepete yazdığı kalem
+     * ("süt"); hangi ürünün seçildiği yalnız burada görünür.
+     */
+    val product: String? = null,
 )
 
 /**
