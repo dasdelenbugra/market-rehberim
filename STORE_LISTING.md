@@ -51,18 +51,46 @@ Alışveriş
 ## Etiketler
 fiyat karşılaştırma, market, alışveriş, indirim, tasarruf, bütçe
 
-## Grafik varlıklar (hazırlanacak)
-- Uygulama ikonu: 512×512 (adaptive icon'dan dışa aktarılır)
-- Öne çıkan grafik (feature graphic): 1024×500
-- Telefon ekran görüntüleri: en az 2 adet (Anasayfa, Arama, Ürün detay, Sepet)
+## Grafik varlıklar
+
+Hepsi [`store/out/`](store/out/) altında, Play Console'un istediği biçimde.
+Kaynakları ve yeniden üretme adımı: [`store/README.md`](store/README.md).
+
+| Varlık | Dosya | Biçim |
+|--------|-------|-------|
+| Uygulama ikonu | `icon-512.png` | 512×512, 32 bit PNG (alfalı) |
+| Öne çıkan grafik | `feature-graphic.png` | 1024×500, 24 bit PNG (alfasız) |
+| Telefon ekran görüntüleri | `phone-1-search.png` … `phone-4-home.png` | 1080×1920 (9:16), 24 bit PNG |
+
+Ekran görüntüsü sırası bilinçli: mağaza listesinde ilk görseller öne çıktığı
+için en güçlü vaat (arama) en başta.
 
 ## Gizlilik politikası URL'si
-PRIVACY.md içeriğini bir sayfada yayımlayın (ör. GitHub Pages) ve URL'yi Play Console'a girin.
+https://dasdelenbugra.github.io/market-rehberim/gizlilik.html
+
+Sayfa `PRIVACY.md`'den üretilir (`site/build.py`) ve `PRIVACY.md` her
+değiştiğinde yeniden yayımlanır; Play Console'a verilen metin depodakiyle
+ayrışmaz.
 
 ## İçerik derecelendirmesi
-Herkes (kişisel veri toplamaz, kullanıcı üretimi içerik: bildirilen fiyatlar).
+Herkes. Hesap yok; kullanıcı üretimi içerik yalnızca bildirilen fiyatlardan ibaret.
 
-## Veri güvenliği formu (Play Console) özet
-- Toplanan kişisel veri: Yok
-- Kamera: cihaz üstünde işlenir, paylaşılmaz
-- Konum izni: Yok
+## Veri güvenliği formu (Play Console) için özet
+
+Uygulamanın kodda doğrulanmış davranışı aşağıda. Formdaki tanımlar ayrıntılı
+olduğu için son kontrolü Play Console'un kendi açıklamalarıyla yapın.
+
+- **Yaklaşık konum:** İsteğe bağlı (`ACCESS_COARSE_LOCATION`). Konum cihazda il
+  adına çevrilir; sunucuya koordinat değil, aramalarda yalnız il adı gider ve
+  saklanmaz. İzin verilmezse il listeden seçilir. Arka planda konum yok.
+- **Uygulama içi arama:** Aranan ürün adı sonuç getirmek için sunucuya gider.
+  Hiç sonuç vermeyen terimler, kimlikle ilişkilendirilmeden yalnız terim ve
+  sayaç olarak tutulur (katalog boşluklarını görmek için).
+- **Diğer kullanıcı içeriği:** Fiyat bildirimi (il, market, ürün adı, fiyat)
+  isteğe bağlıdır ve herkese açık fiyat listesine eklenir.
+- **Fotoğraflar:** Toplanmaz. Kamera izni yok; fotoğraf telefonun kamera
+  uygulamasıyla çekilir, ML Kit ile cihazda işlenir, yüklenmez.
+- **Hesap, ad, e-posta, reklam kimliği, analitik:** Yok.
+- **Aktarım sırasında şifreleme:** Evet (backend HTTPS).
+- **IP adresi:** Fiyat bildiriminde kötüye kullanımı sınırlamak için yalnızca
+  sunucu belleğinde tutulur, veritabanına yazılmaz.
