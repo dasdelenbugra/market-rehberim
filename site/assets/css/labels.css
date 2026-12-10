@@ -1,0 +1,381 @@
+/*
+ * Market Rehberim — ortak görsel dil.
+ *
+ * Raf etiketi, raf, fiş ve telefon çerçevesi burada tanımlı. Hem site
+ * (site/index.html) hem mağaza görselleri (store/src/*.html) bu dosyayı
+ * kullanır: sitedeki etiketle Play Store görselindeki etiket aynı kaynaktan
+ * çizilir, biri değişince öteki kendiliğinden uyar.
+ *
+ * Renkler uygulamanın kendi kaynaklarından alındı
+ * (app/src/main/res/values/colors.xml ve ui/theme/MarketPalette.kt);
+ * site ile uygulama aynı rengi aynı anlamda kullanır: yeşil "en ucuz",
+ * kiremit "fiyat".
+ */
+
+/* Yazı tipleri siteyle birlikte barındırılır: üçüncü taraf font sunucusuna
+   istek gitmez, gizlilik sayfasının "izleme yok" sözüyle çelişmez. */
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/BarlowCondensed-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/BarlowCondensed-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/CourierPrime-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/CourierPrime-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Uygulama paleti */
+  --primary: #2E7D32;
+  --primary-container: #AEF0A6;
+  --on-primary-container: #00210A;
+  --deep: #0E5C32;
+  --deeper: #0A4726;
+  --price: #A0451F;
+  --price-container: #FFDBCC;
+  --paper: #F6FAF1;
+  --ink: #181D16;
+  --ink-soft: #414940;
+  --outline: #717970;
+  --line: #C1C9BB;
+  --surface-low: #F0F4EB;
+  --surface: #EAEEE5;
+  --surface-high: #DEE3DA;
+  --white: #FFFFFF;
+  --receipt: #FDFCF7;
+
+  /* Market renkleri — bilinmeyen market "yerel" sayılır, uygulamadaki gibi */
+  --m-a101: #E30613;
+  --m-migros: #F58220;
+  --m-sok: #E8BE00;
+  --m-carrefour: #005CA9;
+  --m-local: #12703C;
+
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --font-receipt: "Courier Prime", ui-monospace, "Cascadia Mono", monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* Raf etiketi                                                         */
+/* Boyut tek yerden yönetilir: etiketin font-size'ı büyüdükçe her şey   */
+/* orantılı büyür (bütün ölçüler em).                                  */
+/* ------------------------------------------------------------------ */
+
+.label {
+  --market: var(--m-local);
+  --price-color: var(--price);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.6em 0.75em 0.5em;
+  background: var(--white);
+  border-radius: 0.2em;
+  box-shadow:
+    0 0.06em 0 rgba(24, 29, 22, 0.08),
+    0 0.5em 0.9em -0.6em rgba(24, 29, 22, 0.45);
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-align: left;
+}
+
+.label__product {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.66em;
+  line-height: 1.15;
+  letter-spacing: 0.07em;
+  color: var(--ink-soft);
+}
+
+.label__market {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0.3em 0 0;
+  font-weight: 600;
+  font-size: 0.84em;
+  line-height: 1;
+}
+
+.label__market::before {
+  content: "";
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: var(--market);
+}
+
+/* Lira büyük, kuruş yukarıda ve altı çizili: Türkiye'deki raf etiketlerinin
+   ortak dili. Okuyan göz önce lirayı yakalar. */
+.label__price {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  margin: 0.15em 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.82;
+  color: var(--price-color);
+  font-variant-numeric: lining-nums;
+}
+
+.label__lira {
+  font-size: 3.1em;
+  letter-spacing: -0.015em;
+}
+
+.label__kurus {
+  margin-top: 0.08em;
+  padding-bottom: 0.04em;
+  border-bottom: 0.11em solid currentColor;
+  font-size: 1.35em;
+}
+
+.label__currency {
+  align-self: flex-end;
+  margin: 0 0 0.08em 0.1em;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.label__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6em;
+  margin-top: 0.45em;
+  padding-top: 0.35em;
+  border-top: 1px dashed var(--line);
+  font-weight: 500;
+  font-size: 0.6em;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+.label__barcode {
+  flex: none;
+  width: 4.2em;
+  height: 1.7em;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 0.1em,
+    transparent 0.1em 0.22em,
+    var(--ink) 0.22em 0.42em,
+    transparent 0.42em 0.5em,
+    var(--ink) 0.5em 0.58em,
+    transparent 0.58em 0.78em
+  );
+  opacity: 0.8;
+}
+
+/* En ucuz etiket: fiyat yeşile döner — uygulamadaki arama kartıyla aynı kural */
+.label--best {
+  --price-color: var(--primary);
+  box-shadow:
+    inset 0 0 0 0.12em var(--primary),
+    0 0.5em 0.9em -0.6em rgba(24, 29, 22, 0.45);
+}
+
+/* ------------------------------------------------------------------ */
+/* "EN UCUZ" sallantısı (wobbler): raftan şeffaf bir kolla sarkan disk  */
+/* ------------------------------------------------------------------ */
+
+.wobbler {
+  position: absolute;
+  z-index: 3;
+  top: -1.6em;
+  right: -1.1em;
+  width: 4.4em;
+  height: 4.4em;
+  transform-origin: 50% -1.2em;
+  animation: wobble 3.4s ease-in-out infinite;
+}
+
+.wobbler::before {
+  content: "";
+  position: absolute;
+  top: -1.2em;
+  left: 50%;
+  width: 0.5em;
+  height: 1.5em;
+  transform: translateX(-50%);
+  border: 1px solid rgba(65, 73, 64, 0.3);
+  border-radius: 0.12em;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), rgba(214, 226, 210, 0.55));
+}
+
+.wobbler__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.02em;
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  text-align: center;
+  transform: rotate(-12deg);
+  box-shadow:
+    inset 0 0 0 0.16em var(--primary),
+    inset 0 0 0 0.26em rgba(255, 255, 255, 0.9),
+    0 0.45em 0.8em -0.4em rgba(0, 33, 10, 0.7);
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Raf: etiketlerin oturduğu fiyat kanalı                              */
+/* ------------------------------------------------------------------ */
+
+.rail {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 0.9em;
+  padding: 0.55em 1.1em 0.7em;
+  background: linear-gradient(180deg, #E8EEE4 0%, #D9E1D4 100%);
+  border-radius: 0.3em;
+  box-shadow:
+    inset 0 0.3em 0 #FBFDF9,
+    inset 0 -0.4em 0 #B7C2B1,
+    0 1.1em 1.3em -1em rgba(24, 29, 22, 0.55);
+}
+
+.rail > .label {
+  flex: 1 1 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Fiş                                                                 */
+/* ------------------------------------------------------------------ */
+
+.receipt {
+  --tooth: 0.55em;
+  position: relative;
+  margin: 0;
+  padding: 2em 1.6em 2.2em;
+  background: var(--receipt);
+  color: #2A2A26;
+  font-family: var(--font-receipt);
+  font-size: 1rem;
+  line-height: 1.45;
+  filter: drop-shadow(0 0.9em 1.1em rgba(24, 29, 22, 0.22));
+}
+
+/* Yırtık kenar: üstte ve altta testere dişi */
+.receipt::before,
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--tooth);
+  background:
+    linear-gradient(135deg, var(--receipt) 50%, transparent 50%) 0 0 / calc(var(--tooth) * 2) 100%,
+    linear-gradient(225deg, var(--receipt) 50%, transparent 50%) 0 0 / calc(var(--tooth) * 2) 100%;
+}
+
+.receipt::before {
+  top: calc(var(--tooth) * -1);
+  transform: scaleY(-1);
+}
+
+.receipt::after {
+  bottom: calc(var(--tooth) * -1);
+}
+
+.receipt__rule {
+  height: 0;
+  margin: 0.9em 0;
+  border: 0;
+  border-top: 1px dashed #8C8C84;
+}
+
+.receipt__rule--double {
+  border-top: 3px double #2A2A26;
+}
+
+.receipt__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+}
+
+/* Ad ile tutar arasını noktalarla doldurur, gerçek fişteki gibi */
+.receipt__row::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  min-width: 1em;
+  border-bottom: 1px dotted #A3A39A;
+  transform: translateY(-0.3em);
+}
+
+.receipt__row > :last-child {
+  order: 2;
+}
+
+/* ------------------------------------------------------------------ */
+/* Telefon çerçevesi                                                   */
+/* Ekran görüntüsü emülatörün demo modunda alındı; durum çubuğundaki    */
+/* saat açık zeminde beyaz kaldığı için çerçeve kendi çubuğunu çizer.  */
+/* ------------------------------------------------------------------ */
+
+.phone {
+  position: relative;
+  width: var(--phone-width, 17.5rem);
+  padding: calc(var(--phone-width, 17.5rem) * 0.028);
+  border-radius: calc(var(--phone-width, 17.5rem) * 0.135);
+  background: linear-gradient(160deg, #2B332D, #0E1310 60%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 2.2em 2.6em -1.6em rgba(0, 20, 6, 0.65);
+}
+
+.phone__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--phone-width, 17.5rem) * 0.11);
+  background: var(--paper);
+  aspect-ratio: 1440 / 3120;
+  /* Durum çubuğunun yazısı ekran genişliğine göre ölçeklensin (cqi) */
+  container-type: inline-size;
+}
+
+.phone__screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.phone__status {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.9%;
+  padding: 0 8% 0 7.5%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 4.4cqi;
+}
+
+.phone__status svg {
+  height: 0.95em;
+  width: auto;
+  fill: currentColor;
+}
