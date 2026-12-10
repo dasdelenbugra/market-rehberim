@@ -24,6 +24,16 @@ _STORE_FACTORS = {
 # ek bir decoder olmadan çözemiyor ve resim sessizce boş kalıyor.
 _PLACEHOLDER_IMG = "https://placehold.co/200x200.png?text={label}"
 
+# Ürün adları gerçek katalogdaki gibi kurulur: niteleyici önde, ürünün kendisi
+# (baş isim) sonda: "Klasik Süt". Market adı ada eklenmez; gerçekte de aynı
+# ürün her markette aynı adla geçiyor ve gruplama buna dayanıyor.
+#
+# Eski biçim ("Süt 1 - Migros") baş ismi market adı yapıyordu. Alaka sıralaması
+# örnek veride hiç çalışmıyor, her ürün "ilgili" bölümüne düşüyordu; alakaya
+# dayanan her yol (arama ekranının ana listesi, sepet eşleştirmesi) örnek
+# veriyle sınanamıyordu.
+_VARIANTS = ("Ekonomik", "Klasik", "Seçkin")
+
 
 def _base_price(query: str) -> float:
     """Sorgu metninden deterministik bir taban fiyat türetir (10–110 TL)."""
@@ -31,18 +41,17 @@ def _base_price(query: str) -> float:
     return 10 + (int(digest[:4], 16) % 10000) / 100.0
 
 
-def mock_items(store: str, query: str, variants: int = 3) -> list[Item]:
+def mock_items(store: str, query: str) -> list[Item]:
     query = (query or "ürün").strip()
     factor = _STORE_FACTORS.get(store, 1.0)
     base = _base_price(query)
 
     items: list[Item] = []
-    for i in range(variants):
+    for i, variant in enumerate(_VARIANTS):
         price = base * factor * (1 + i * 0.15)
-        label = f"{query.title()} {i + 1}"
         items.append(
             Item(
-                name=f"{label} - {store}",
+                name=f"{variant} {query.title()}",
                 price=Item.normalize_price(f"{price:.2f}"),
                 image=_PLACEHOLDER_IMG.format(label=store),
                 source=store,
