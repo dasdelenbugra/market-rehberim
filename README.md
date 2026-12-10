@@ -247,7 +247,7 @@ python tools/check_marketfiyati.py süt --city istanbul   # kaynak şeması
 
 | Workflow | Ne zaman | Neden |
 |----------|----------|-------|
-| [`tests.yml`](.github/workflows/tests.yml) | Her push ve PR | Backend; hızlı, ağ istemez (Python 3.9 ve 3.12) |
+| [`tests.yml`](.github/workflows/tests.yml) | Her push ve PR | Backend; hızlı, ağ istemez (Python 3.12 üretim sürümü ve 3.13) |
 | [`android.yml`](.github/workflows/android.yml) | Android dosyaları değişince | Gradle dakikalar sürüyor; backend değişiminde çalışmasın |
 | [`relevance.yml`](.github/workflows/relevance.yml) | Haftalık ve elle | *"Kaynak değişti mi?"* sorusunu izler |
 | [`pages.yml`](.github/workflows/pages.yml) | `site/` ya da `PRIVACY.md` değişince | Tanıtım sitesini ve gizlilik sayfasını yayımlar |

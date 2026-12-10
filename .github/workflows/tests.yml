@@ -16,11 +16,14 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
-      # Geliştirme makinesi 3.9 kullanıyor; 3.12 ise sürüm kayması olduğunda
-      # (yalnız yeni sürümde çalışan bir söz dizimi girdiğinde) haber verir.
+      # 3.12 üretimdeki sürüm (render.yaml, runtime.txt, Dockerfile); asıl
+      # güvence bu. 3.13 bir üst sürüme geçişte neyin kırılacağını önceden
+      # gösterir. 3.14'e çıkmak bağımlılık güncellemesi ister: sabitlenmiş
+      # lxml 5.3.0'ın 3.14 için hazır paketi yok, kaynaktan derlemeye kalkar.
+      # 3.9 çıkarıldı: ömrü bitti, ubuntu-latest (26.04) için artık yayımlanmıyor.
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.12"]
+        python-version: ["3.12", "3.13"]
 
     defaults:
       run:
