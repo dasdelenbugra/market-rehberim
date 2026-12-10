@@ -1,0 +1,725 @@
+/*
+ * Market Rehberim — tanıtım sitesinin sayfa düzeni.
+ * Bileşenler (etiket, raf, fiş, telefon) labels.css içinde; burada yalnız
+ * sayfanın iskeleti ve bölümlerin yerleşimi var.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wobbler { animation: none; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: var(--deep);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.08em;
+}
+
+a:hover {
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: clamp(3.1rem, 6.6vw, 5.7rem);
+}
+
+h2 {
+  font-weight: 800;
+  font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+}
+
+h3 {
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.05;
+}
+
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sprite {
+  position: absolute;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Bölümler arası ortak ölçü */
+main > section,
+.masthead,
+.footer {
+  width: min(100% - 2 * clamp(1.25rem, 4vw, 3rem), 74rem);
+  margin-inline: auto;
+}
+
+main > section {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  border-top: 1px solid var(--line);
+}
+
+main > section:first-child {
+  border-top: 0;
+}
+
+.kicker {
+  margin-bottom: 0.9rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--price);
+}
+
+.section-head {
+  max-width: 44rem;
+  margin-bottom: clamp(2.2rem, 5vw, 3.5rem);
+}
+
+/* ------------------------------------------------------------------ */
+/* Üst şerit                                                           */
+/* ------------------------------------------------------------------ */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.55rem;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.masthead nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+}
+
+.masthead nav a {
+  color: var(--ink-soft);
+  font-weight: 500;
+  font-size: 0.98rem;
+  text-decoration: none;
+}
+
+.masthead nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.masthead .nav-github {
+  color: var(--deep);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/* Açılış: başlık ve raf                                               */
+/* ------------------------------------------------------------------ */
+
+.hero {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+  padding-top: clamp(2rem, 5vw, 3.5rem) !important;
+}
+
+@media (min-width: 62rem) {
+  .hero {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+.hero h1 {
+  max-width: 11ch;
+}
+
+.lead {
+  max-width: 32rem;
+  margin-top: 1.4rem;
+  font-size: 1.22rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.65rem 1.3rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.45rem;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+}
+
+.button--primary:hover {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--white);
+}
+
+.fineprint {
+  margin-top: 1.2rem;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+/* Raf: arkasında delikli market panosu, üstünde iki fiyat kanalı */
+.shelf {
+  margin: 0;
+}
+
+.shelf__board {
+  display: grid;
+  gap: 3.4rem;
+  padding: 3.2rem clamp(0.9rem, 2.4vw, 1.6rem) 2rem;
+  border-radius: 1rem;
+  background-color: var(--surface-low);
+  background-image: radial-gradient(circle, var(--surface-high) 1.6px, transparent 1.8px);
+  background-size: 1.15rem 1.15rem;
+  box-shadow: inset 0 0 0 1px var(--surface-high);
+  font-size: clamp(0.78rem, 1.25vw, 0.95rem);
+}
+
+.shelf__gap {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2em;
+  min-width: 0;
+  padding: 0.6em 0.75em;
+  border: 2px dashed var(--price);
+  border-radius: 0.2em;
+  color: var(--ink-soft);
+  font-size: 0.8em;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.shelf__gap-amount {
+  color: var(--price);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.3em;
+  line-height: 1;
+}
+
+.shelf figcaption {
+  max-width: 36rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 40rem) {
+  .shelf__board .rail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.6em;
+    padding-top: 2em;
+  }
+
+  .shelf__board {
+    font-size: 0.86rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Ekranlar: telefonlar rafta, açıklamalar raf etiketinde              */
+/* ------------------------------------------------------------------ */
+
+.showcase {
+  --gap: clamp(1.25rem, 2.6vw, 2.2rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(12rem, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem calc(var(--gap) / 2) 2rem;
+  scrollbar-width: thin;
+}
+
+/* Her sütun iki satırı paylaşır (subgrid): üstte telefon, altta etiket.
+   Etiket satırının yüksekliği bütün sütunlarda aynı olduğu için her
+   sütunun kendi raf parçası komşusununkiyle aynı hizada birleşir. */
+.showcase__item {
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-template-rows: subgrid;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.showcase__item .phone {
+  --phone-width: min(100%, 17rem);
+  grid-row: 1;
+  justify-self: center;
+  margin-bottom: 0.35rem;
+}
+
+/* Raf parçası: sütun boşluğunun yarısı kadar iki yana taşar */
+.showcase__item::before {
+  content: "";
+  grid-row: 2;
+  grid-column: 1;
+  margin-inline: calc(var(--gap) / -2 - 0.5px);
+  background: linear-gradient(180deg, #E8EEE4 0%, #D9E1D4 100%);
+  box-shadow:
+    inset 0 0.3rem 0 #FBFDF9,
+    inset 0 -0.45rem 0 #B7C2B1,
+    0 1.2rem 1.4rem -1rem rgba(24, 29, 22, 0.55);
+}
+
+.showcase__item:first-child::before {
+  border-radius: 0.3rem 0 0 0.3rem;
+}
+
+.showcase__item:last-child::before {
+  border-radius: 0 0.3rem 0.3rem 0;
+}
+
+.tag {
+  position: relative;
+  z-index: 1;
+  grid-row: 2;
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.8rem 0.3rem 1.1rem;
+  padding: 0.75rem 0.9rem 0.85rem;
+  background: var(--white);
+  border-radius: 0.2rem;
+  box-shadow: 0 0.4rem 0.8rem -0.5rem rgba(24, 29, 22, 0.45);
+}
+
+.tag__name {
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+
+.tag__claim {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--price);
+  text-wrap: balance;
+}
+
+.tag__note {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 62rem) {
+  .showcase {
+    grid-template-columns: repeat(4, minmax(15rem, 72vw));
+    margin-inline: calc(-1 * clamp(1.25rem, 4vw, 3rem));
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    scroll-padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Nasıl çalışır: fiş                                                  */
+/* ------------------------------------------------------------------ */
+
+.how {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .how {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+}
+
+.how__copy p:not(.kicker) {
+  max-width: 34rem;
+  margin-top: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.how__copy h2 {
+  margin-bottom: 0.4rem;
+}
+
+.how__receipt {
+  width: min(100%, 26rem);
+  justify-self: center;
+  transform: rotate(-1.4deg);
+  font-size: 0.95rem;
+}
+
+.receipt__center {
+  text-align: center;
+}
+
+.receipt__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.receipt__steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.4ch 1fr;
+  column-gap: 1ch;
+  margin-bottom: 0.7em;
+}
+
+.receipt__steps li::before {
+  content: counter(step, decimal-leading-zero);
+  grid-row: span 2;
+  font-weight: 700;
+}
+
+.receipt__steps span {
+  color: #5B5B55;
+  font-size: 0.92em;
+}
+
+.receipt__total {
+  font-weight: 700;
+  font-size: 1.15em;
+}
+
+.receipt__thanks {
+  margin-top: 0.8em;
+  letter-spacing: 0.05em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Veri kaynağı                                                        */
+/* ------------------------------------------------------------------ */
+
+.source__grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 52rem) {
+  .source__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.source__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.6rem 1.5rem 1.7rem;
+  background: var(--white);
+  border-radius: 0.5rem;
+  border-top: 0.45rem solid var(--primary);
+  box-shadow: 0 0.5rem 1.2rem -0.9rem rgba(24, 29, 22, 0.45);
+}
+
+.source__card p {
+  color: var(--ink-soft);
+}
+
+.source__list {
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--ink) !important;
+}
+
+.source__card--note {
+  background: transparent;
+  border: 2px dashed var(--price);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Gizlilik: besin tablosu biçiminde veri tablosu                      */
+/* ------------------------------------------------------------------ */
+
+.privacy {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .privacy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  }
+}
+
+.privacy__copy p:not(.kicker) {
+  max-width: 32rem;
+  margin-top: 1.1rem;
+  color: var(--ink-soft);
+}
+
+/* Gölge tabloya değil sarmalayıcıya: başlık (caption) tablonun kutusu
+   dışında çizildiği için tablo gölgesi başlığı kapsamıyordu. */
+.facts-panel {
+  box-shadow: 0.5rem 0.5rem 0 var(--surface-high);
+}
+
+.facts {
+  width: 100%;
+  border-collapse: collapse;
+  padding: 0;
+  background: var(--white);
+  border: 0.2rem solid var(--ink);
+  border-top: 0;
+}
+
+.facts caption {
+  padding: 0.7rem 0.9rem 0.6rem;
+  border: 0.2rem solid var(--ink);
+  border-bottom: 0.65rem solid var(--ink);
+  background: var(--white);
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.facts caption span {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.facts th,
+.facts td {
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--ink);
+  vertical-align: top;
+}
+
+.facts th {
+  text-align: left;
+  font-weight: 500;
+}
+
+.facts td {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.facts td small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  white-space: normal;
+}
+
+.facts__last th,
+.facts__last td {
+  border-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Geliştiriciler                                                      */
+/* ------------------------------------------------------------------ */
+
+.dev__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 52rem) {
+  .dev__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dev__grid h3 {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.dev__grid p {
+  color: var(--ink-soft);
+}
+
+.dev__more {
+  margin-top: 2.4rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Alt bilgi                                                           */
+/* ------------------------------------------------------------------ */
+
+.footer {
+  display: grid;
+  gap: 0.6rem;
+  padding: 2.2rem 0 3rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Gizlilik politikası sayfası (gizlilik.html)                         */
+/* ------------------------------------------------------------------ */
+
+/* Okuma sütunu: üst şeritle aynı kenar boşluğu, daha dar ölçü */
+.doc {
+  width: min(100% - 2 * clamp(1.25rem, 4vw, 3rem), 44rem);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6vw, 4rem) clamp(3rem, 8vw, 5rem);
+}
+
+.doc h1 {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  margin-bottom: 1.2rem;
+}
+
+.doc h2 {
+  margin: 2.6rem 0 0.8rem;
+  font-size: 1.9rem;
+}
+
+.doc p,
+.doc li {
+  color: var(--ink-soft);
+}
+
+.doc p + p {
+  margin-top: 0.9rem;
+}
+
+.doc ul {
+  padding-left: 1.2rem;
+}
+
+.doc li + li {
+  margin-top: 0.5rem;
+}
+
+.doc strong {
+  color: var(--ink);
+}

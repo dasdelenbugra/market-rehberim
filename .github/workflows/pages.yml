@@ -1,0 +1,63 @@
+# Tanıtım sitesini GitHub Pages'e yayımlar.
+#
+# Site statik; derleme adımı yalnız gizlilik sayfasını PRIVACY.md'den üretir
+# (site/build.py). Play Console'a verilen gizlilik adresi bu sayfa olduğu için
+# PRIVACY.md her değiştiğinde site de yeniden yayımlanır: iki metin ayrışamaz.
+#
+# İlk kullanımda depo ayarlarından bir kez açılması gerekir:
+# Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: site
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "site/**"
+      - "PRIVACY.md"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Üst üste iki yayın birbirini ezmesin; yarım kalan yayın da iptal edilmesin.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: site/requirements.txt
+
+      - name: Bağımlılıkları kur
+        run: pip install -r site/requirements.txt
+
+      - name: Testler
+        # Kırık bir görsel yolu ya da eksik bir gizlilik bölümü yayına çıkmadan yakalanır.
+        run: python -m unittest discover -s site
+
+      - name: Siteyi derle
+        run: python site/build.py --out _site
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Rehberim — marketlerin fiyatı yan yana</title>
+  <meta name="description" content="Aynı ürünü zincir ve yerel marketlerde yan yana karşılaştıran Android uygulaması. Üyelik yok, reklam yok, izleme yok.">
+  <link rel="canonical" href="https://dasdelenbugra.github.io/market-rehberim/">
+  <meta name="theme-color" content="#2E7D32">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Market Rehberim — marketlerin fiyatı yan yana">
+  <meta property="og:description" content="Aynı muz, yedi rafta yedi fiyat. Zincir ve yerel marketleri tek listede karşılaştıran Android uygulaması.">
+  <meta property="og:url" content="https://dasdelenbugra.github.io/market-rehberim/">
+  <meta property="og:image" content="https://dasdelenbugra.github.io/market-rehberim/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/labels.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+
+  <!-- Telefon çerçevelerindeki durum çubuğu simgeleri bir kez tanımlanır -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="wifi" viewBox="0 0 24 18"><path d="M12 18 0 5.6A17 17 0 0 1 24 5.6z"/></symbol>
+    <symbol id="battery" viewBox="0 0 14 24"><path d="M4 0h6v2h3a1 1 0 0 1 1 1v20a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h3z"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Market Rehberim ana sayfa">
+      <img src="assets/img/favicon.svg" alt="" width="36" height="36">
+      <span>Market Rehberim</span>
+    </a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#ekranlar">Ekranlar</a>
+      <a href="#nasil-calisir">Nasıl çalışır</a>
+      <a href="#veri">Fiyatlar nereden</a>
+      <a href="gizlilik.html">Gizlilik</a>
+      <a class="nav-github" href="https://github.com/dasdelenbugra/market-rehberim">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="icerik">
+    <!-- ============================================================ -->
+    <section class="hero" aria-labelledby="hero-baslik">
+      <div class="hero__copy">
+        <p class="kicker">Android için fiyat karşılaştırma</p>
+        <h1 id="hero-baslik">Aynı muz, yedi rafta yedi fiyat.</h1>
+        <p class="lead">
+          Market Rehberim, şehrindeki zincir ve yerel marketlerin fiyatlarını
+          yan yana koyar. En ucuzu bulmak için yedi markete uğraman gerekmez.
+        </p>
+        <div class="actions">
+          <a class="button button--primary" href="https://github.com/dasdelenbugra/market-rehberim">Kaynak kodu GitHub'da</a>
+          <a class="button" href="#nasil-calisir">Nasıl çalışır</a>
+        </div>
+        <p class="fineprint">Üyelik yok · Reklam yok · İzleme yok</p>
+      </div>
+
+      <figure class="shelf" aria-labelledby="raf-aciklama">
+        <div class="shelf__board">
+          <div class="rail">
+            <article class="label label--best" style="--market: var(--m-local)">
+              <p class="label__product">YERLİ MUZ 1 KG</p>
+              <p class="label__market">BİM</p>
+              <p class="label__price"><span class="sr-only">79,00 TL</span><span aria-hidden="true" class="label__lira">79</span><span aria-hidden="true" class="label__kurus">,00</span><span aria-hidden="true" class="label__currency">₺</span></p>
+              <p class="label__foot"><span>KG FİYATI<br>79,00 ₺</span><span class="label__barcode" aria-hidden="true"></span></p>
+              <div class="wobbler"><span class="wobbler__disc">EN<br>UCUZ</span></div>
+            </article>
+            <article class="label" style="--market: var(--m-local)">
+              <p class="label__product">YERLİ MUZ 1 KG</p>
+              <p class="label__market">Tarım Kredi</p>
+              <p class="label__price"><span class="sr-only">84,90 TL</span><span aria-hidden="true" class="label__lira">84</span><span aria-hidden="true" class="label__kurus">,90</span><span aria-hidden="true" class="label__currency">₺</span></p>
+              <p class="label__foot"><span>KG FİYATI<br>84,90 ₺</span><span class="label__barcode" aria-hidden="true"></span></p>
+            </article>
+            <article class="label" style="--market: var(--m-a101)">
+              <p class="label__product">YERLİ MUZ 1 KG</p>
+              <p class="label__market">A101</p>
+              <p class="label__price"><span class="sr-only">89,50 TL</span><span aria-hidden="true" class="label__lira">89</span><span aria-hidden="true" class="label__kurus">,50</span><span aria-hidden="true" class="label__currency">₺</span></p>
+              <p class="label__foot"><span>KG FİYATI<br>89,50 ₺</span><span class="label__barcode" aria-hidden="true"></span></p>
+            </article>
+            <article class="label" style="--market: var(--m-local)">
+              <p class="label__product">YERLİ MUZ 1 KG</p>
+              <p class="label__market">Hakmar</p>
+              <p class="label__price"><span class="sr-only">89,95 TL</span><span aria-hidden="true" class="label__lira">89</span><span aria-hidden="true" class="label__kurus">,95</span><span aria-hidden="true" class="label__currency">₺</span></p>
+              <p class="label__foot"><span>KG FİYATI<br>89,95 ₺</span><span class="label__barcode" aria-hidden="true"></span></p>
+            </article>
+          </div>
+          <div class="rail">
+            <article class="label" style="--market: var(--m-sok)">
+              <p class="label__product">YERLİ MUZ 1 KG</p>
+              <p class="label__market">ŞOK</p>
+              <p class="label__price"><span class="sr-only">99,00 TL</span><span aria-hidden="true" class="label__lira">99</span><span aria-hidden="true" class="label__kurus">,00</span><span aria-hidden="true" class="label__currency">₺</span></p>
+              <p class="label__foot"><span>KG FİYATI<br>99,00 ₺</span><span class="label__barcode" aria-hidden="true"></span></p>
+            </article>
+            <article class="label" style="--market: var(--m-migros)">
+              <p class="label__product">YERLİ MUZ 1 KG</p>
+              <p class="label__market">Migros</p>
+              <p class="label__price"><span class="sr-only">99,00 TL</span><span aria-hidden="true" class="label__lira">99</span><span aria-hidden="true" class="label__kurus">,00</span><span aria-hidden="true" class="label__currency">₺</span></p>
+              <p class="label__foot"><span>KG FİYATI<br>99,00 ₺</span><span class="label__barcode" aria-hidden="true"></span></p>
+            </article>
+            <article class="label" style="--market: var(--m-carrefour)">
+              <p class="label__product">YERLİ MUZ 1 KG</p>
+              <p class="label__market">CarrefourSA</p>
+              <p class="label__price"><span class="sr-only">119,90 TL</span><span aria-hidden="true" class="label__lira">119</span><span aria-hidden="true" class="label__kurus">,90</span><span aria-hidden="true" class="label__currency">₺</span></p>
+              <p class="label__foot"><span>KG FİYATI<br>119,90 ₺</span><span class="label__barcode" aria-hidden="true"></span></p>
+            </article>
+            <aside class="shelf__gap">
+              <span class="shelf__gap-amount">40,90 ₺</span>
+              <span>en ucuzla en pahalı arasındaki fark</span>
+            </aside>
+          </div>
+        </div>
+        <figcaption id="raf-aciklama">
+          Uygulamadan alınmış gerçek veri: Tokat, 9 Aralık 2026 11.30 güncellemesi.
+          Fiyatlar değişir; markette gördüğün etiket esastır.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="screens" id="ekranlar" aria-labelledby="ekranlar-baslik">
+      <div class="section-head">
+        <p class="kicker">Rafta neler var</p>
+        <h2 id="ekranlar-baslik">Dört ekran, tek soru: nerede daha ucuz?</h2>
+      </div>
+
+      <div class="showcase">
+        <figure class="showcase__item">
+          <div class="phone">
+            <div class="phone__screen">
+              <img src="assets/img/screen-home.webp" width="720" height="1560" loading="lazy"
+                   alt="Anasayfa: seçili şehir Tokat, bu ay kazanılan 80,95 TL, şehirdeki zincir ve yerel marketler, son aramalar.">
+              <div class="phone__status" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 24 18"><use href="#wifi"/></svg> <svg viewBox="0 0 14 24"><use href="#battery"/></svg></span></div>
+            </div>
+          </div>
+          <figcaption class="tag">
+            <span class="tag__name">ANASAYFA</span>
+            <strong class="tag__claim">Şehrin, marketlerin</strong>
+            <span class="tag__note">Zincirlerin yanında yerel marketler de listede. Bu ay ne kadar kazandığın en üstte.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="showcase__item">
+          <div class="phone">
+            <div class="phone__screen">
+              <img src="assets/img/screen-search.webp" width="720" height="1560" loading="lazy"
+                   alt="Arama sonuçları: muz araması. Yerli muz BİM'de 79 TL ile en ucuz; muz aromalı sütler ayrı İlgili ürünler bölümünde.">
+              <div class="phone__status" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 24 18"><use href="#wifi"/></svg> <svg viewBox="0 0 14 24"><use href="#battery"/></svg></span></div>
+            </div>
+          </div>
+          <figcaption class="tag">
+            <span class="tag__name">ARAMA</span>
+            <strong class="tag__claim">“muz” muzu getirir</strong>
+            <span class="tag__note">Muzlu süt ve gofret ayrı bölüme düşer; EN UCUZ rozeti doğru ürüne gider.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="showcase__item">
+          <div class="phone">
+            <div class="phone__screen">
+              <img src="assets/img/screen-detail.webp" width="720" height="1560" loading="lazy"
+                   alt="Ürün detayı: Yerli Muz 1 Kg, BİM'de 79 TL, 40,90 TL daha ucuz. Altında yedi marketin fiyat listesi.">
+              <div class="phone__status" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 24 18"><use href="#wifi"/></svg> <svg viewBox="0 0 14 24"><use href="#battery"/></svg></span></div>
+            </div>
+          </div>
+          <figcaption class="tag">
+            <span class="tag__name">ÜRÜN DETAYI</span>
+            <strong class="tag__claim">Yedi market, tek liste</strong>
+            <span class="tag__note">Aynı ürünün her marketteki fiyatı ve en ucuzla arasındaki fark.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="showcase__item">
+          <div class="phone">
+            <div class="phone__screen">
+              <img src="assets/img/screen-basket.webp" width="720" height="1560" loading="lazy"
+                   alt="Sepet: alışveriş listesi için en ucuz dağıtım, her ürünün hangi marketten alınacağı ve tek markette sepet toplamları.">
+              <div class="phone__status" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 24 18"><use href="#wifi"/></svg> <svg viewBox="0 0 14 24"><use href="#battery"/></svg></span></div>
+            </div>
+          </div>
+          <figcaption class="tag">
+            <span class="tag__name">SEPET</span>
+            <strong class="tag__claim">Listeyi böl, ucuza topla</strong>
+            <span class="tag__note">Her ürün en ucuz markette. Tek markette toplam ne tutar, o da yazıyor.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="how" id="nasil-calisir" aria-labelledby="nasil-baslik">
+      <div class="how__copy">
+        <p class="kicker">Nasıl çalışır</p>
+        <h2 id="nasil-baslik">Fiş kadar sade.</h2>
+        <p>
+          Ürünü adıyla yaz, barkodunu okut ya da fotoğrafını çek. Uygulama
+          aynı ürünü şehrindeki marketlerde bulur, birim fiyatına göre dizer ve
+          sepetini en ucuz marketlere böler.
+        </p>
+        <p>
+          Fotoğraflar telefonda işlenir: nesne ve metin tanıma Google ML Kit ile
+          cihazın üzerinde çalışır, görüntü hiçbir sunucuya gitmez.
+        </p>
+      </div>
+
+      <figure class="receipt how__receipt" aria-label="Nasıl çalışır, fiş biçiminde">
+        <p class="receipt__center"><strong>MARKET REHBERİM</strong><br>NASIL ÇALIŞIR</p>
+        <hr class="receipt__rule">
+        <ol class="receipt__steps">
+          <li><strong>ÜRÜNÜ BUL</strong><span>yaz, barkodu okut ya da fotoğrafını çek</span></li>
+          <li><strong>RAFLARI YAN YANA KOY</strong><span>7 zincir ve şehrindeki yerel marketler</span></li>
+          <li><strong>BİRİM FİYATA BAK</strong><span>TL/kg ve TL/L; küçük paket ucuz görünüp kandırmasın</span></li>
+          <li><strong>SEPETİ BÖL</strong><span>her ürün en ucuz markette</span></li>
+        </ol>
+        <hr class="receipt__rule">
+        <p>ÖRNEK: YERLİ MUZ 1 KG, TOKAT</p>
+        <p class="receipt__row"><span>CARREFOURSA</span><span>119,90</span></p>
+        <p class="receipt__row"><span>BİM</span><span>79,00</span></p>
+        <hr class="receipt__rule receipt__rule--double">
+        <p class="receipt__row receipt__total"><span>FARK</span><span>40,90 TL</span></p>
+        <hr class="receipt__rule">
+        <p class="receipt__center">ÜYELİK YOK  REKLAM YOK<br>İZLEME YOK</p>
+        <p class="receipt__center receipt__thanks">*** İYİ ALIŞVERİŞLER ***</p>
+      </figure>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="source" id="veri" aria-labelledby="veri-baslik">
+      <div class="section-head">
+        <p class="kicker">Fiyatlar nereden geliyor</p>
+        <h2 id="veri-baslik">Uydurma fiyat yok. Kaynağı belli olmayan fiyat da yok.</h2>
+      </div>
+
+      <div class="source__grid">
+        <article class="source__card">
+          <h3>Zincir marketler</h3>
+          <p class="source__list">A101 · BİM · CarrefourSA · Hakmar · Migros · Tarım Kredi · ŞOK</p>
+          <p>
+            Zincirlerin Perakende Yönetmeliği gereği bildirdiği ve TÜBİTAK BİLGEM'in
+            <a href="https://marketfiyati.org.tr">marketfiyati.org.tr</a> üzerinden kamuya açtığı
+            veriden gelir. Kaynak günlük tazelenir, 81 ilde sorgulanır. Market siteleri kazınmaz.
+          </p>
+        </article>
+        <article class="source__card">
+          <h3>Yerel marketler</h3>
+          <p class="source__list">Mahalle marketleri, şehrin kendi zincirleri</p>
+          <p>
+            Web sitesi olmayan marketlerin fiyatlarını kullanıcılar bildirir: raf etiketinin
+            fotoğrafı çekilir, fiyat telefonda okunur, sen onaylayınca listeye eklenir.
+            Kapsam şehre göre değişir ve bildirdikçe büyür.
+          </p>
+        </article>
+        <article class="source__card source__card--note">
+          <h3>Tazelik açıkça yazar</h3>
+          <p>
+            Her sonucun üstünde son güncelleme zamanı durur. “Anlık fiyat” vaat edilmez;
+            markette gördüğün etiket her zaman esastır. Sonuç yoksa uygulama boş liste
+            gösterir; örnek veriyle boşluk doldurmaz.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="privacy" aria-labelledby="gizlilik-baslik">
+      <div class="privacy__copy">
+        <p class="kicker">Gizlilik</p>
+        <h2 id="gizlilik-baslik">Paketin arkasındaki etiket.</h2>
+        <p>
+          Gıda paketindeki besin tablosu gibi: neyin içinde olduğunu ve neyin
+          olmadığını tek bakışta gör. Ayrıntılar
+          <a href="gizlilik.html">gizlilik politikasında</a>.
+        </p>
+      </div>
+
+      <div class="facts-panel">
+      <table class="facts">
+        <caption>Veri değerleri <span>uygulamanın tamamı için</span></caption>
+        <tbody>
+          <tr><th scope="row">Hesap, ad, e-posta</th><td>Yok</td></tr>
+          <tr><th scope="row">Reklam, analitik, izleme</th><td>Yok</td></tr>
+          <tr><th scope="row">Fotoğraf yükleme</th><td>Yok <small>cihazda işlenir</small></td></tr>
+          <tr><th scope="row">Konum</th><td>İsteğe bağlı <small>sunucuya yalnız il adı gider</small></td></tr>
+          <tr><th scope="row">Sunucuya giden</th><td>Arama, barkod, il <small>ve sepet listesi</small></td></tr>
+          <tr><th scope="row">Favoriler, geçmiş, sepet</th><td>Telefonda</td></tr>
+          <tr class="facts__last"><th scope="row">Fiyat bildirimi</th><td>Herkese açık <small>market, ürün, fiyat</small></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="dev" id="gelistirici" aria-labelledby="gelistirici-baslik">
+      <div class="section-head">
+        <p class="kicker">Kaputun altı</p>
+        <h2 id="gelistirici-baslik">Geliştiriciler için.</h2>
+      </div>
+      <div class="dev__grid">
+        <div>
+          <h3>Android</h3>
+          <p>Kotlin, MVVM, Hilt, Room, Coroutines ve Flow, Retrofit, ML Kit, WorkManager. Fiyat geçmişi grafiği kütüphanesiz, kendi Canvas bileşeni.</p>
+        </div>
+        <div>
+          <h3>Backend</h3>
+          <p>Python ve Flask, SQLite, Render. Ulusal ve yerel fiyatlar tek yanıtta birleşir; sonuçlar kaynak günlük tazelendiği için 6 saat önbellekte tutulur.</p>
+        </div>
+        <div>
+          <h3>Ölçülen arama kalitesi</h3>
+          <p>Sıralama tahminle değil, canlı katalogda 33 sorgu ve 64 beklentiyle ölçülerek kuruldu. 156 backend ve 39 Android birim testi CI'da koşar.</p>
+        </div>
+      </div>
+      <p class="dev__more"><a class="button" href="https://github.com/dasdelenbugra/market-rehberim#readme">Mimari ve kararlar: README</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>Market Rehberim</strong>, açık kaynak bir Android uygulaması.
+      Geliştiren <a href="https://github.com/dasdelenbugra">Buğra Daşdelen</a>.
+    </p>
+    <p>
+      Zincir market fiyatları: marketfiyati.org.tr (TÜBİTAK BİLGEM). Barkod bilgisi: Open Food Facts.
+      Market adları ilgili şirketlerin markalarıdır; Market Rehberim bu şirketlerle bağlantılı değildir.
+    </p>
+    <p class="footer__links">
+      <a href="gizlilik.html">Gizlilik politikası</a>
+      <a href="https://github.com/dasdelenbugra/market-rehberim">Kaynak kodu</a>
+      <span>Yazı tipleri: Barlow, Courier Prime (SIL OFL)</span>
+    </p>
+  </footer>
+</body>
+</html>

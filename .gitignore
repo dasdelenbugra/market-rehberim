@@ -383,5 +383,8 @@ keystore.properties
 flask_backend/data.sqlite
 flask_backend/*.sqlite
 
+# Tanıtım sitesinin derleme çıktısı (site/build.py)
+_site/
+
 # Play Store görselleri depoda tutulur: yukarıdaki genel "out/" kuralının istisnası
 !store/out/
