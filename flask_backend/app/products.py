@@ -312,13 +312,44 @@ def _tier(name: str, category: str, query: str, target: str) -> int:
     return RELEVANCE_RELATED
 
 
-def group(items: list[Item], query: str) -> list[dict]:
-    """Aynı ürünü tek gruba toplar, alaka ve fiyata göre sıralar.
+def product_key(name: str) -> str:
+    """Aynı ürünün farklı marketlerdeki satırlarını birleştiren anahtar.
 
-    Gruplama anahtarı ürün adının normalleştirilmiş hali: kaynak aynı ürünü
-    farklı marketlerde birebir aynı adla döndürüyor ("Yerli Muz 1 Kg" beş
-    markette). Bulanık eşleştirme denenmedi — yanlış birleştirilen iki ürün,
-    ayrı kalan iki ürüne göre çok daha yanıltıcı olur.
+    Kaynak aynı ürünü farklı marketlerde birebir aynı adla döndürüyor ("Yerli
+    Muz 1 Kg" beş markette); anahtar yalnız büyük/küçük harfi ve Türkçe
+    karakterleri eşitler. Bulanık eşleştirme bilerek yok: yanlış birleştirilen
+    iki ürün, ayrı kalan iki üründen çok daha yanıltıcı olur.
+    """
+    return " ".join(_tokens(name))
+
+
+def _buckets(items: list[Item]) -> dict[str, list[Item]]:
+    """Satırları ürüne göre toplar; her kova ucuzdan pahalıya sıralı."""
+    buckets: dict[str, list[Item]] = {}
+    for item in items:
+        key = product_key(item.name)
+        if key:
+            buckets.setdefault(key, []).append(item)
+    for members in buckets.values():
+        members.sort(key=lambda it: it.price_value)
+    return buckets
+
+
+def _bucket_category(members: list[Item]) -> str:
+    """Grubun kategorisi: üyelerden ilk dolu olan.
+
+    Aynı ürün farklı marketlerde aynı kategoriyle geliyor; bazı satırlarda alan
+    boş kalıyor.
+    """
+    return next((m.category for m in members if m.category), "")
+
+
+def _tiered_buckets(items: list[Item], query: str) -> list[tuple[int, list[Item]]]:
+    """Her ürün grubunu alaka katmanıyla birlikte döndürür.
+
+    Arama ekranı (`group`) ve sepet (`main_list`) aynı kararı buradan alır;
+    iki ayrı yerde hesaplansaydı ekranda "ana liste"de görünen ürünle sepetin
+    fiyatladığı ürün zamanla ayrışabilirdi.
     """
     # Sonuçlar kataloğun terimiyle geliyor ("Çöp Torbası"), kullanıcının
     # yazdığıyla değil ("çöp poşeti"). Alaka eşleşmesi ürün adlarına baktığı
@@ -326,20 +357,41 @@ def group(items: list[Item], query: str) -> list[dict]:
     # her şey "ilgili" olurdu. Çeviri idempotent — iki kez uygulanması zararsız.
     query = synonyms.canonical(query)
 
-    buckets: dict[str, list[Item]] = {}
-    for item in items:
-        key = " ".join(_tokens(item.name))
-        if not key:
-            continue
-        buckets.setdefault(key, []).append(item)
-
     # Hedef kategori tüm sonuç kümesine bakılarak bir kez belirlenir; grup grup
     # hesaplanamaz, çünkü tohum başka bir grubun içindedir.
     target = target_category(items, query)
 
+    # `or` KULLANMA: RELEVANCE_HEAD == 0 ve falsy'dir; `x or RELATED` en
+    # alakalı ürünleri sessizce "ilgili"ye düşürüyordu.
+    return [
+        (_tier(members[0].name, _bucket_category(members), query, target), members)
+        for members in _buckets(items).values()
+    ]
+
+
+def main_list(items: list[Item], query: str) -> list[Item]:
+    """Arama ekranının ana listesine giren satırlar (alaka katmanı HEAD).
+
+    "muz" sorgusunda Yerli Muz'un bütün marketlerdeki satırları döner; muz
+    aromalı süt ve muzlu gofret dönmez. Hiçbir ürün ana listeye girmiyorsa
+    boş liste döner: ilgili ürünlere düşmek, aranan şey yerine başka bir şeyi
+    fiyatlamak olurdu.
+    """
+    return [
+        item
+        for tier, members in _tiered_buckets(items, query)
+        if tier == RELEVANCE_HEAD
+        for item in members
+    ]
+
+
+def group(items: list[Item], query: str) -> list[dict]:
+    """Aynı ürünü tek gruba toplar, alaka ve fiyata göre sıralar.
+
+    Gruplama anahtarı için bkz. `product_key`.
+    """
     groups = []
-    for members in buckets.values():
-        members.sort(key=lambda it: it.price_value)
+    for tier, members in _tiered_buckets(items, query):
         best = members[0]
 
         # Görsel: fiyatı en düşük olanınki. Kaynakta bazı satırların görseli boş
@@ -347,13 +399,6 @@ def group(items: list[Item], query: str) -> list[dict]:
         image = next((m.image for m in members if m.image), "")
 
         payload = best.to_dict()
-        # Grubun kategorisi: üyelerden ilk dolu olan. Aynı ürün farklı
-        # marketlerde aynı kategoriyle geliyor; bazı satırlarda alan boş kalıyor.
-        category = next((m.category for m in members if m.category), "")
-        # `or` KULLANMA: RELEVANCE_HEAD == 0 ve falsy'dir; `x or RELATED` en
-        # alakalı ürünleri sessizce "ilgili"ye düşürüyordu — tam da düzeltmeye
-        # çalıştığımız hatanın aynısı.
-        tier = _tier(best.name, category, query, target)
         groups.append(
             {
                 "name": best.name,

@@ -370,6 +370,44 @@ def test_image_falls_back_to_populated_one():
     assert products.group([cheap, pricey], "muz")[0]["image"] == "http://x/muz.png"
 
 
+# --- Ana liste (sepetin kullandığı) ------------------------------------------
+
+def test_product_key_ignores_case_and_turkish_letters():
+    keys = {products.product_key(n) for n in ("Yerli Muz 1 Kg", "yerli muz 1 kg", "YERLİ MUZ 1 KG")}
+    assert len(keys) == 1
+    assert products.product_key("İthal Muz 1 Kg") not in keys
+
+
+MUZ_RESULTS = [
+    item("Göynük Muz Aromalı Süt 200 Ml", "16.50", "Hakmar", "Süt"),
+    item("Yerli Muz 1 Kg", "79.00", "BİM", "Meyve"),
+    item("Yerli Muz 1 Kg", "89.50", "A101", "Meyve"),
+    item("9 Kat Muz Kremalı Gofret 39 Gr", "8.00", "A101", "Bisküvi"),
+]
+
+
+def test_main_list_keeps_every_market_of_a_main_product():
+    rows = products.main_list(MUZ_RESULTS, "muz")
+    assert sorted((r.name, r.source) for r in rows) == [
+        ("Yerli Muz 1 Kg", "A101"),
+        ("Yerli Muz 1 Kg", "BİM"),
+    ]
+
+
+def test_main_list_matches_the_search_screen():
+    """Sepet ile arama ekranı "ana liste"yi aynı kuralla belirlemeli; ayrışırsa
+    ekranda görülen ürünle sepette fiyatlanan ürün farklılaşır."""
+    on_screen = {
+        g["name"] for g in products.group(MUZ_RESULTS, "muz") if g["relevance"] == products.RELEVANCE_HEAD
+    }
+    assert {r.name for r in products.main_list(MUZ_RESULTS, "muz")} == on_screen
+
+
+def test_main_list_is_empty_when_nothing_names_the_query():
+    """Yalnız salça dönen "domates" araması ana listede hiçbir şey bırakmaz."""
+    assert products.main_list([item("Domates Salçası 830 G", "45.00", "BİM", "Salça")], "domates") == []
+
+
 def test_endpoint_returns_groups(client):
     data = client.get("/products/tokat/süt").get_json()
     assert data and isinstance(data, list)

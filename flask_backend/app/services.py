@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 
-from app import cache, db, registry, synonyms, validation
+from app import cache, db, products, registry, synonyms, validation
 from app.models import Item
 from app.sources import BARCODE_SOURCE, NATIONAL_SOURCE, BarcodeProduct
 from config import Config
@@ -191,40 +191,82 @@ def _search_many(city: str, names: list[str]) -> list[tuple[str, list[Item]]]:
     return list(zip(names, results))
 
 
+def _basket_candidates(name: str, items: list[Item]) -> list[Item]:
+    """Sepetteki bir kalemin marketler arasında karşılaştırılabilecek satırları.
+
+    Sepet eskiden her markette arama sonuçlarının en ucuzunu alıyordu. Arama
+    adı benzeyen her şeyi döndürdüğü için "Limon 1 Kg" Migros'ta 10 TL'lik
+    "Algida Buzparmak Limon 60 Ml" (dondurma) olarak fiyatlanıyordu.
+
+    - Kalem katalogdaki bir ürünün **tam adıysa** (ürün detayından eklendi),
+      yalnız o ürün karşılaştırılır. Ürün detayının "Marketlerde" listesi de
+      aynı ürünü gösteriyor; sepet ondan farklı bir şey fiyatlamamalı.
+    - Değilse kullanıcı serbest bir terim yazdı ("süt"): arama ekranının ana
+      listesindeki ürünler karşılaştırılır, ilgili ürünler (muzlu süt) değil.
+
+    İkisi de boşsa boş döner ve kalem "bulunamadı" olur: yanlış ürünü
+    fiyatlamak, bulamadım demekten kötüdür.
+    """
+    key = products.product_key(name)
+    exact = [item for item in items if products.product_key(item.name) == key]
+    return exact or products.main_list(items, name)
+
+
+def _cheapest_per_market(items: list[Item]) -> dict[str, Item]:
+    """Her marketin en ucuz satırı. Fiyatı okunamayan satır sepete giremez:
+    `price_value` onu 0.0 sayar ve "en ucuz" diye seçilirdi."""
+    cheapest: dict[str, Item] = {}
+    for item in items:
+        if item.price_value <= 0:
+            continue
+        current = cheapest.get(item.source)
+        if current is None or item.price_value < current.price_value:
+            cheapest[item.source] = item
+    return cheapest
+
+
+def _line(name: str, item: Item | None) -> dict:
+    """Yanıttaki bir sepet satırı.
+
+    `product`, fiyatlanan ürünün gerçek adı. İstemci yalnız `name`i (kendi
+    yazdığı kalemi) görseydi hangi ürünün seçildiğini bilemezdi; yanlış
+    eşleşme ekranda böyle görünmez kalmıştı.
+    """
+    return {
+        "name": name,
+        "product": item.name if item else None,
+        "price": f"{item.price_value:.2f}" if item else None,
+    }
+
+
 def optimize_basket(city: str, item_names: list[str]) -> dict:
     """Alışveriş listesini marketler arasında en ucuza dağıtır.
 
     İki çıktı üretir:
     - byMarket: her marketin sepet toplamı (tek markette alma senaryosu)
     - optimalSplit: her ürünü en ucuz marketten alma senaryosu
+
+    Her kalemin hangi ürünle eşleştiği için bkz. `_basket_candidates`.
     """
     names = [n.strip() for n in item_names if n and n.strip()]
 
-    # market -> { ürün adı -> en düşük fiyat }
-    table: dict[str, dict[str, float]] = {}
+    # market -> { sepet kalemi -> o markette seçilen ürün }
+    table: dict[str, dict[str, Item]] = {}
     for name, items in _search_many(city, names):
-        best_per_market: dict[str, float] = {}
-        for it in items:
-            price = float(it.price)
-            if it.source not in best_per_market or price < best_per_market[it.source]:
-                best_per_market[it.source] = price
-        for market, price in best_per_market.items():
-            table.setdefault(market, {})[name] = price
+        for market, item in _cheapest_per_market(_basket_candidates(name, items)).items():
+            table.setdefault(market, {})[name] = item
 
     # Tek market senaryosu
     by_market = []
-    for market, prices in table.items():
+    for market, chosen in table.items():
         by_market.append(
             {
                 "market": market,
-                "total": round(sum(prices.values()), 2),
-                "foundCount": len(prices),
+                "total": round(sum(item.price_value for item in chosen.values()), 2),
+                "foundCount": len(chosen),
                 "totalCount": len(names),
-                "complete": len(prices) == len(names),
-                "items": [
-                    {"name": n, "price": f"{prices[n]:.2f}" if n in prices else None}
-                    for n in names
-                ],
+                "complete": len(chosen) == len(names),
+                "items": [_line(n, chosen.get(n)) for n in names],
             }
         )
     by_market.sort(key=lambda r: (not r["complete"], r["total"]))
@@ -233,19 +275,11 @@ def optimize_basket(city: str, item_names: list[str]) -> dict:
     optimal_items = []
     grand_total = 0.0
     for name in names:
-        best_market, best_price = None, None
-        for market, prices in table.items():
-            if name in prices and (best_price is None or prices[name] < best_price):
-                best_market, best_price = market, prices[name]
-        if best_price is not None:
-            grand_total += best_price
-        optimal_items.append(
-            {
-                "name": name,
-                "market": best_market,
-                "price": f"{best_price:.2f}" if best_price is not None else None,
-            }
-        )
+        offers = [(market, chosen[name]) for market, chosen in table.items() if name in chosen]
+        best_market, best_item = min(offers, key=lambda o: o[1].price_value, default=(None, None))
+        if best_item is not None:
+            grand_total += best_item.price_value
+        optimal_items.append({**_line(name, best_item), "market": best_market})
 
     return {
         "byMarket": by_market,

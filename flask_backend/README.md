@@ -142,6 +142,19 @@ katkısı olduğu için market katalogundakiyle birebir tutmayabiliyor
 Sepet optimizasyonu çıktısı: her marketin sepet toplamı (`byMarket`) **ve** her ürünü
 en ucuz marketten alma senaryosu (`optimalSplit`).
 
+Her kalem bir ürünle eşleşir, adı benzeyen herhangi bir satırla değil:
+
+| Kalem | Karşılaştırılan |
+|-------|-----------------|
+| Katalogdaki bir ürünün tam adı (ürün detayından eklendi) | Her markette yalnız o ürün |
+| Serbest terim ("süt") | Arama ekranının ana listesi; ilgili ürünler (muzlu süt) hariç |
+| İkisi de boş | Kalem bulunamadı (`market`, `price`, `product` null) |
+
+Satırlardaki `product` alanı fiyatlanan ürünün adıdır; `name` istemcinin gönderdiği
+kalemdir. Eskiden yalnız `name` dönüyordu ve sepet her markette en ucuz satırı
+seçtiği için "Limon 1 Kg" 10 TL'lik limonlu dondurma olarak fiyatlanıyor, bu da
+yanıtta görünmüyordu.
+
 ## ☁️ Bulut Deploy (Render — ücretsiz)
 
 Yayınlanan Android uygulaması `localhost`'a erişemez; backend genel bir adreste
