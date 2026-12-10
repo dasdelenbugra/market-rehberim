@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="512" height="512">
+  <!-- Uygulama ikonunun birebir karşılığı:
+       app/src/main/res/drawable/ic_launcher_background.xml + ic_launcher_foreground.xml.
+       viewBox, uyarlanabilir ikonun görünen 72x72'lik alanıdır (108'lik tuvalin
+       ortası). Play Store köşeleri kendisi yuvarladığı için burada kare kalır. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3A9D42"/>
+      <stop offset="0.5" stop-color="#2E7D32"/>
+      <stop offset="1" stop-color="#1B5E20"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="34" cy="30" r="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#bg)"/>
+  <rect width="108" height="108" fill="url(#glow)"/>
+  <path transform="translate(24 24) scale(2.5)" fill="#FFFFFF"
+        d="M20,4H4v2h16V4zM21,14v-2l-1,-5H4l-1,5v2h1v6h10v-6h4v6h2v-6h1zM12,18H6v-4h6v4z"/>
+</svg>

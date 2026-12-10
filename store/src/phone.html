@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Market Rehberim — Play Store ekran görüntüsü</title>
+  <!--
+    1080x1920 Play Store ekran görüntüsü şablonu. Hangi ekranın çizileceğini
+    adres seçer: phone.html?screen=search | detail | basket | home
+    Etiketlerdeki rakamlar uydurma değil; aynı ekran görüntüsünde görünen
+    değerlerdir (Tokat; arama ve detay 9 Aralık, sepet 10 Aralık 2026 verisi).
+  -->
+  <link rel="stylesheet" href="../../site/assets/css/labels.css">
+  <link rel="stylesheet" href="store.css">
+  <style>
+    body {
+      width: 1080px;
+      height: 1920px;
+    }
+
+    .copy {
+      position: absolute;
+      top: 104px;
+      left: 88px;
+      right: 88px;
+    }
+
+    .kicker {
+      font-size: 30px;
+    }
+
+    .headline {
+      margin-top: 26px;
+      font-size: 100px;
+    }
+
+    .sub {
+      max-width: 860px;
+      margin-top: 28px;
+      font-size: 36px;
+    }
+
+    /* Telefonun altı rafın arkasında kalır; boyu bütün ekranlarda aynı ki
+       dört görsel yan yana durduğunda telefonlar aynı rafa dizilmiş görünsün. */
+    .stage {
+      position: absolute;
+      top: 500px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      --phone-width: 640px;
+    }
+
+    /* Raf telefonun önünde durur: ürün rafa oturmuş gibi alt kısmı örter */
+    .rail--store {
+      top: 1688px;
+      height: 168px;
+      z-index: 2;
+    }
+
+    .sticker {
+      position: absolute;
+      z-index: 3;
+      right: 70px;
+      bottom: 92px;
+      width: 340px;
+      font-size: 23px;
+    }
+
+    .sticker .label__currency.is-word {
+      font-size: 0.8em;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wifi" viewBox="0 0 24 18"><path d="M12 18 0 5.6A17 17 0 0 1 24 5.6z"/></symbol>
+    <symbol id="battery" viewBox="0 0 14 24"><path d="M4 0h6v2h3a1 1 0 0 1 1 1v20a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h3z"/></symbol>
+  </svg>
+
+  <div class="copy">
+    <p class="kicker" data-slot="kicker"></p>
+    <h1 class="headline" data-slot="headline"></h1>
+    <p class="sub" data-slot="sub"></p>
+  </div>
+
+  <div class="stage">
+    <div class="phone">
+      <div class="phone__screen">
+        <img data-slot="image" alt="">
+        <div class="phone__status"><span>9:41</span><span><svg viewBox="0 0 24 18"><use href="#wifi"/></svg> <svg viewBox="0 0 14 24"><use href="#battery"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail rail--store"></div>
+
+  <article class="label sticker" data-slot="sticker">
+    <p class="label__product" data-slot="product"></p>
+    <p class="label__market" data-slot="market"></p>
+    <p class="label__price">
+      <span class="label__lira" data-slot="lira"></span><span class="label__kurus" data-slot="kurus"></span><span class="label__currency" data-slot="currency"></span>
+    </p>
+    <p class="label__foot"><span data-slot="foot"></span><span class="label__barcode"></span></p>
+    <div class="wobbler" data-slot="wobbler" hidden><span class="wobbler__disc">EN<br>UCUZ</span></div>
+  </article>
+
+  <script>
+    // Her ekranın metni ve etiketi. Metin değişince yalnız burası düzenlenir,
+    // görseller store/render.py ile yeniden üretilir.
+    const SCREENS = {
+      search: {
+        image: "../screens/02-search-muz.png",
+        kicker: "Akıllı arama",
+        headline: "“muz” yazınca <em>muz</em> gelir",
+        sub: "Muzlu süt ve gofret ayrı bölüme düşer; EN UCUZ rozeti doğru ürüne gider.",
+        label: {
+          product: "YERLİ MUZ 1 KG", market: "BİM", marketColor: "--m-local",
+          lira: "79", kurus: ",00", currency: "₺", best: true,
+          foot: "7 markette<br>79,00 – 119,90 ₺",
+        },
+      },
+      detail: {
+        image: "../screens/03-detail-top.png",
+        kicker: "Ürün detayı",
+        headline: "Aynı ürün, <em>yedi markette</em>",
+        sub: "Her marketin fiyatı ve en ucuzla arasındaki fark tek bakışta.",
+        label: {
+          product: "EN UCUZLA EN PAHALI ARASI", market: "Yerli Muz 1 Kg", marketColor: "--m-local",
+          lira: "40", kurus: ",90", currency: "₺",
+          foot: "BİM 79,00 ₺<br>CarrefourSA 119,90 ₺",
+        },
+      },
+      basket: {
+        image: "../screens/04-basket.png",
+        kicker: "Sepet",
+        headline: "Listeni yaz, <em>ucuza topla</em>",
+        sub: "Her ürün en ucuz markette; kaç markete uğrayacağın da yazıyor.",
+        label: {
+          product: "3 ÜRÜNLÜK SEPET", market: "En ucuz dağıtım", marketColor: "--m-local",
+          lira: "131", kurus: ",40", currency: "₺",
+          foot: "2 markete uğra<br>BİM · Tarım Kredi",
+        },
+      },
+      home: {
+        image: "../screens/01-home.png",
+        kicker: "Şehrine göre",
+        headline: "Şehrindeki marketler <em>tek ekranda</em>",
+        sub: "Zincirlerin yanında yerel marketler de listede.",
+        label: {
+          product: "ŞEHRİNDEKİ MARKETLER", market: "Tokat", marketColor: "--m-local",
+          lira: "7", kurus: "", currency: "MARKET", currencyIsWord: true,
+          foot: "2'si yerel<br>market",
+        },
+      },
+    };
+
+    const key = new URLSearchParams(location.search).get("screen") || "search";
+    const screen = SCREENS[key];
+    if (!screen) throw new Error(`bilinmeyen ekran: ${key}`);
+
+    const slot = (name) => document.querySelector(`[data-slot="${name}"]`);
+    slot("kicker").textContent = screen.kicker;
+    slot("headline").innerHTML = screen.headline;
+    slot("sub").textContent = screen.sub;
+    slot("image").src = screen.image;
+
+    const label = screen.label;
+    slot("sticker").style.setProperty("--market", `var(${label.marketColor})`);
+    slot("sticker").classList.toggle("label--best", Boolean(label.best));
+    slot("product").textContent = label.product;
+    slot("market").textContent = label.market;
+    slot("lira").textContent = label.lira;
+    slot("kurus").textContent = label.kurus;
+    slot("kurus").hidden = !label.kurus;
+    slot("currency").textContent = label.currency;
+    slot("currency").classList.toggle("is-word", Boolean(label.currencyIsWord));
+    slot("foot").innerHTML = label.foot;
+    slot("wobbler").hidden = !label.best;
+  </script>
+</body>
+</html>

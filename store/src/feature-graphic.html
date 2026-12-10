@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Market Rehberim — öne çıkan grafik</title>
+  <!--
+    Play Store öne çıkan grafiği (1024x500). Aynı tasarım 1200x630 sosyal
+    medya önizlemesi (site/assets/img/og.png) olarak da çizilir; bu yüzden
+    bütün ölçüler rem cinsinden ve 1rem, tuval yüksekliğinin 1/31,25'i
+    (500 piksellik yükseklikte 16px).
+  -->
+  <link rel="stylesheet" href="../../site/assets/css/labels.css">
+  <link rel="stylesheet" href="store.css">
+  <style>
+    html {
+      font-size: calc(100vh / 31.25);
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .brand {
+      position: absolute;
+      top: 50%;
+      left: 4rem;
+      width: 22rem;
+      transform: translateY(-50%);
+    }
+
+    .brand img {
+      display: block;
+      width: 4.6rem;
+      height: 4.6rem;
+      filter: drop-shadow(0 0.5rem 0.8rem rgba(0, 0, 0, 0.35));
+    }
+
+    .brand .headline {
+      margin-top: 1.1rem;
+      font-size: 4.2rem;
+    }
+
+    .brand .sub {
+      margin-top: 0.9rem;
+      font-size: 1.4rem;
+    }
+
+    /* Raf sağ kenardan taşar (devam ediyormuş gibi), etiketler ise kenardan
+       uzak durur: Play Store bu grafiği bazı yerlerde kırpıyor. */
+    .shelf {
+      position: absolute;
+      top: 50%;
+      left: 28rem;
+      right: -2rem;
+      transform: translateY(-38%);
+    }
+
+    .shelf .rail {
+      gap: 0.9rem;
+      padding: 0.7rem 2rem 0.9rem 1.1rem;
+      font-size: 1.1rem;
+      box-shadow:
+        inset 0 0.3em 0 #FBFDF9,
+        inset 0 -0.45em 0 #B7C2B1,
+        0 1.4em 1.8em -1em rgba(0, 0, 0, 0.6);
+    }
+
+    .shelf .label {
+      flex: 0 0 9.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <img src="../../site/assets/img/favicon.svg" alt="">
+    <h1 class="headline">Market Rehberim</h1>
+    <p class="sub">Aynı ürün, yedi rafta. En ucuzu tek bakışta.</p>
+  </div>
+
+  <div class="shelf">
+    <div class="rail">
+      <article class="label label--best" style="--market: var(--m-local)">
+        <p class="label__product">YERLİ MUZ 1 KG</p>
+        <p class="label__market">BİM</p>
+        <p class="label__price"><span class="label__lira">79</span><span class="label__kurus">,00</span><span class="label__currency">₺</span></p>
+        <p class="label__foot"><span>KG FİYATI<br>79,00 ₺</span><span class="label__barcode"></span></p>
+        <div class="wobbler"><span class="wobbler__disc">EN<br>UCUZ</span></div>
+      </article>
+      <article class="label" style="--market: var(--m-a101)">
+        <p class="label__product">YERLİ MUZ 1 KG</p>
+        <p class="label__market">A101</p>
+        <p class="label__price"><span class="label__lira">89</span><span class="label__kurus">,50</span><span class="label__currency">₺</span></p>
+        <p class="label__foot"><span>KG FİYATI<br>89,50 ₺</span><span class="label__barcode"></span></p>
+      </article>
+      <article class="label" style="--market: var(--m-migros)">
+        <p class="label__product">YERLİ MUZ 1 KG</p>
+        <p class="label__market">Migros</p>
+        <p class="label__price"><span class="label__lira">99</span><span class="label__kurus">,00</span><span class="label__currency">₺</span></p>
+        <p class="label__foot"><span>KG FİYATI<br>99,00 ₺</span><span class="label__barcode"></span></p>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

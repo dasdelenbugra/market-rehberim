@@ -382,3 +382,6 @@ keystore.properties
 # Flask backend yerel veritabanı (üretilir, repoya girmez)
 flask_backend/data.sqlite
 flask_backend/*.sqlite
+
+# Play Store görselleri depoda tutulur: yukarıdaki genel "out/" kuralının istisnası
+!store/out/
